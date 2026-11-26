@@ -11,8 +11,8 @@ import type { AppState, Move, Players } from "@/types";
 import classes from "./settings.module.css";
 
 type SettingsScreenProps = {
-  players: Players | null;
-  setPlayers: Dispatch<SetStateAction<Players | null>>;
+  players: Players;
+  setPlayers: Dispatch<SetStateAction<Players>>;
   updateAppState: Dispatch<SetStateAction<AppState>>;
 };
 
@@ -44,7 +44,7 @@ export default function SettingsScreen({
       },
     });
 
-    updateAppState("game");
+    updateAppState("progress");
   };
 
   const handlePlayerColorInput = (event: InputEvent<HTMLInputElement>, player: Move) => {
@@ -70,9 +70,9 @@ export default function SettingsScreen({
       <form action="" method="post" onSubmit={handleSubmit}>
         <h2>Стартовый экран</h2>
         <section>
-          <input ref={inputRef} type="text" name="namePlayer1" value={players?.x.name} required />
+          <input ref={inputRef} type="text" name="namePlayer1" defaultValue={players?.x.name} required />
           <input
-            value={players?.x.color}
+            defaultValue={players?.x.color}
             onInput={(event) => {
               handlePlayerColorInput(event, "x");
             }}
@@ -81,9 +81,9 @@ export default function SettingsScreen({
           />
         </section>
         <section>
-          <input type="text" name="namePlayer2" value={players?.o.name} required />
+          <input type="text" name="namePlayer2" defaultValue={players?.o.name} required />
           <input
-            value={players?.o.color}
+            defaultValue={players?.o.color}
             onInput={(event) => {
               handlePlayerColorInput(event, "o");
             }}

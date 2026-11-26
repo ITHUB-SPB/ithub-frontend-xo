@@ -8,6 +8,8 @@ import {
 
 import type { Board, GameStatus } from "@/types";
 
+export const emptyBoard = (): Board => Array(9).fill(null);
+
 export const gameContext = createContext<{
   board: Board;
   status: GameStatus;
@@ -16,7 +18,7 @@ export const gameContext = createContext<{
 }>(undefined!);
 
 export function GameContext({ children }: PropsWithChildren) {
-  const [board, updateBoard] = useState<Board>(Array(9).fill(null));
+  const [board, updateBoard] = useState<Board>(emptyBoard());
   const [status, updateStatus] = useState<GameStatus>("x-move");
 
   return (

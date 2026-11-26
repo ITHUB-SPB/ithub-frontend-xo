@@ -1,4 +1,4 @@
-export type AppState = "idle" | "settings" | "game" | "results";
+export type AppState = "idle" | "settings" | "progress" | "results";
 
 export type Move = "x" | "o";
 
@@ -15,3 +15,5 @@ export type Players = {
   x: Player;
   o: Player;
 };
+
+export type SavedGame = { move: Move; board: Board };

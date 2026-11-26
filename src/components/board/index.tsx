@@ -1,40 +1,9 @@
-import { useContext, type Dispatch, type SetStateAction } from "react";
-
+import { useContext } from "react";
 import { gameContext } from "@/context";
-import type { Board, Move } from "@/types";
+import type { Move } from "@/types";
 import classes from "./board.module.css";
 
-type BoardProps = {
-  currentMove: Move;
-  updateMove: Dispatch<SetStateAction<Move>>;
-};
-
-export default function Board({ currentMove, updateMove }: BoardProps) {
-  const { board, updateBoard } = useContext(gameContext);
-
-  const handleClick = (fieldIndex: number) => {
-    updateBoard((state) => {
-      return [...state.slice(0, fieldIndex), currentMove, ...state.slice(fieldIndex + 1)];
-      // const newState = [...state]
-      // newState[fieldIndex] = currentMove
-      // return newState
-    });
-
-    updateMove((state) => (state === "o" ? "x" : "o"));
-  };
-
-  return (
-    <main className={classes.board}>
-      {board.map((field, ix) => (
-        <button
-          key={`field-${ix}`}
-          className={classes.field}
-          onClick={() => handleClick(ix)}
-          disabled={Boolean(field)}
-        >
-          {field}
-        </button>
-      ))}
-    </main>
-  );
+export default function Board({ currentMove, onMove }: { currentMove: Move; onMove: (index: number) => void }) {
+  const { board } = useContext(gameContext);
+  return <main className={classes.board}>{board.map((field, index) => <button key={index} className={classes.field} disabled={Boolean(field)} onClick={() => onMove(index)}>{field?.toUpperCase()}</button>)}</main>;
 }
